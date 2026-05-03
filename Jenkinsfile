@@ -3,12 +3,6 @@ pipeline {
 
     stages {
 
-        stage('Clone') {
-            steps {
-                git 'https://github.com/AkshanshTyagi-2003/microservices-project.git'
-            }
-        }
-
         stage('Build Docker Images') {
             steps {
                 sh 'docker compose build'
