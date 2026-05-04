@@ -23,8 +23,12 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'sleep 5'
-                sh 'curl http://localhost:3000/user/1 || true'
-                sh 'curl http://localhost:3001/tasks/1 || true'
+                sh '''
+                    USER_IP=$(docker inspect -f "{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}" user-service)
+                    TASK_IP=$(docker inspect -f "{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}" task-service)
+                    curl http://$USER_IP:3000/user/1 || true
+                    curl http://$TASK_IP:3001/tasks/1 || true
+                '''
             }
         }
     }
